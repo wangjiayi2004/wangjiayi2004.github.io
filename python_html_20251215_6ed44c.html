@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Project Positioning Self-Check</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #2ecc71;
+            --warning: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Hero Section - 新增的标题区域 */
+        .hero-section {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M500,97C126.7,96.3,0.8,19.8,0,0v100l1000,0V1C1000,19.4,873.3,97.8,500,97z" fill="white" opacity="0.1"/></svg>');
+            background-size: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(to right, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle-large {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+            line-height: 1.4;
+        }
+        
+        .highlight-box {
+            display: inline-block;
+            background: var(--gradient-secondary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .highlight-box:hover {
+            transform: translateY(-3px);
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-item i {
+            color: #ffd700;
+        }
+        
+        .main-header {
+            background: linear-gradient(135deg, var(--primary), #1a252f);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            margin: 0 20px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--gray);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--secondary);
+            transform: scale(1.1);
+        }
+        
+        .step.completed .step-number {
+            background-color: var(--accent);
+        }
+        
+        .step-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 3px;
+            background-color: var(--gray);
+            z-index: -1;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            min-height: 500px;
+        }
+        
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--warning);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .checkbox-item.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .checkbox-item input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .checkbox-item label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        .selection-limit {
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: var(--radius);
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .limit-counter {
+            background-color: var(--secondary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .limit-counter.warning {
+            background-color: #ff9800;
+        }
+        
+        .limit-counter.error {
+            background-color: var(--warning);
+        }
+        
+        .limit-message {
+            font-size: 0.9rem;
+            color: #546e7a;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--gray);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-success {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #c0392b;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .success {
+            color: var(--accent);
+        }
+        
+        .warning {
+            color: #f39c12;
+        }
+        
+        .danger {
+            color: var(--warning);
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 2rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .score-high {
+            background: conic-gradient(var(--accent) 0% 80%, var(--light) 80% 100%);
+            color: var(--accent);
+        }
+        
+        .score-medium {
+            background: conic-gradient(#f39c12 0% 60%, var(--light) 60% 100%);
+            color: #f39c12;
+        }
+        
+        .score-low {
+            background: conic-gradient(var(--warning) 0% 40%, var(--light) 40% 100%);
+            color: var(--warning);
+        }
+        
+        .score-circle::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        .score-text {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .recommendations {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .recommendations h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .recommendations ul {
+            padding-left: 1.5rem;
+        }
+        
+        .recommendations li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .risk-factors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .risk-factor {
+            background-color: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 180px;
+            text-align: center;
+        }
+        
+        .risk-high {
+            border-top: 4px solid var(--warning);
+        }
+        
+        .risk-medium {
+            border-top: 4px solid #f39c12;
+        }
+        
+        .risk-low {
+            border-top: 4px solid var(--accent);
+        }
+        
+        .risk-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .risk-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .visible {
+            display: block;
+        }
+        
+        .email-notification {
+            background-color: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .email-notification.error {
+            background-color: #ffebee;
+            border-color: #ffcdd2;
+            color: #c62828;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--light);
+            margin-top: 2rem;
+        }
+        
+        .error-message {
+            color: var(--warning);
+            background-color: #fee;
+            padding: 10px;
+            border-radius: var(--radius);
+            margin-top: 10px;
+            border: 1px solid var(--warning);
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 1rem;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle-large {
+                font-size: 1.2rem;
+            }
+            
+            .highlight-box {
+                font-size: 1rem;
+                padding: 0.4rem 1rem;
+            }
+            
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .progress-bar {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                margin: 10px 0;
+            }
+            
+            .step-line {
+                display: none;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .risk-factors {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .risk-factor {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .selection-limit {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .limit-counter {
+                align-self: flex-start;
+            }
+        }
+        
+        /* 添加动画效果 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section - 新增的标题区域 -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="main-title floating">Decide before you start</h1>
+                <p class="subtitle-large">
+                    An AI system that helps you decide——in 3-5 minutes——whether solo entrepreneurship is right for you, and what to pursue or avoid.
+                </p>
+                <div class="highlight-box">
+                    <i class="fas fa-brain"></i> AI-Powered Analysis | 
+                    <i class="fas fa-clock"></i> 3-5 Minute Assessment | 
+                    <i class="fas fa-chart-line"></i> Personalized Insights
+                </div>
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>No registration required</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>100% confidential</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Results sent to your email</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="progress-bar">
+            <div class="step completed" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-name">Basic Info</div>
+                <div class="step-line"></div>
+            </div>
+            <div class="step active" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-name">Project Details</div>
+                <div class="step-line"></div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-name">Resources</div>
+                <div class="step-line"></div>
+            </div>
+            <div class="step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-name">Results</div>
+                <div class="step-line"></div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <!-- Step 1: Basic Information -->
+            <div class="form-step active" id="form-step1">
+                <h2><i class="fas fa-user-circle"></i> Basic Information</h2>
+                
+                <div class="form-group">
+                    <label for="name" class="required">Full Name / Nickname</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="required">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="industry" class="required">Industry Sector</label>
+                    <select id="industry">
+                        <option value="">Select your industry</option>
+                        <option value="ecommerce">E-commerce & Retail</option>
+                        <option value="food">Food & Beverage</option>
+                        <option value="education">Education & Training</option>
+                        <option value="content">Content Creation</option>
+                        <option value="consulting">Consulting Services</option>
+                        <option value="tech">Technology Development</option>
+                        <option value="beauty">Beauty & Wellness</option>
+                        <option value="finance">Finance & Insurance</option>
+                        <option value="realestate">Real Estate</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="logistics">Logistics & Transportation</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="entertainment">Culture & Entertainment</option>
+                        <option value="travel">Travel & Hospitality</option>
+                        <option value="agriculture">Agriculture</option>
+                        <option value="automotive">Automotive Services</option>
+                        <option value="homeservices">Home Services</option>
+                        <option value="construction">Construction & Renovation</option>
+                        <option value="legal">Legal Services</option>
+                        <option value="ai">AI & Tech Professionals</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectName" class="required">Project Name</label>
+                    <input type="text" id="projectName" placeholder="Enter your project name">
+                </div>
+                
+                <div class="form-actions">
+                    <div></div>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        <i class="fas fa-arrow-right"></i> Next: Project Details
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Project Details -->
+            <div class="form-step" id="form-step2">
+                <h2><i class="fas fa-project-diagram"></i> Project Details</h2>
+                
+                <div class="form-group">
+                    <label for="projectStage" class="required">Project Stage</label>
+                    <select id="projectStage">
+                        <option value="">Select project stage</option>
+                        <option value="ideation">Ideation Phase</option>
+                        <option value="research">Market Research</option>
+                        <option value="development">Product Development</option>
+                        <option value="testing">Testing Phase</option>
+                        <option value="operation">Official Operation</option>
+                        <option value="mature">Mature Development</option>
+                        <option value="downturn">Industry Downturn</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="timeInvestment" class="required">Time Investment</label>
+                    <select id="timeInvestment">
+                        <option value="">Select time investment</option>
+                        <option value="parttime">Part-time (<10 hrs/week)</option>
+                        <option value="semifull">Semi-full (20-30 hrs/week)</option>
+                        <option value="fulltime">Full-time (>40 hrs/week)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="funding" class="required">Funding Range</label>
+                    <select id="funding">
+                        <option value="">Select funding range</option>
+                        <option value="under1500">Under $1,500</option>
+                        <option value="1500-7500">$1,500 - $7,500</option>
+                        <option value="7500-15000">$7,500 - $15,000</option>
+                        <option value="15000-75000">$15,000 - $75,000</option>
+                        <option value="75000-150000">$75,000 - $150,000</option>
+                        <option value="150000-750000">$150,000 - $750,000</option>
+                        <option value="over750000">Over $750,000</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Target User Groups (Select all that apply)</label>
+                    
+                    <!-- 选择限制提示 -->
+                    <div class="selection-limit" id="selectionLimit">
+                        <div class="limit-message">
+                            <i class="fas fa-info-circle"></i> Please select <strong>maximum 3 groups</strong> that best represent your core target audience
+                        </div>
+                        <div class="limit-counter" id="selectionCounter">
+                            Selected: <span id="selectedCount">0</span>/3
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target1" value="professionals" class="target-checkbox">
+                            <label for="target1">Urban Professionals</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target2" value="students" class="target-checkbox">
+                            <label for="target2">Student Community</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target3" value="moms" class="target-checkbox">
+                            <label for="target3">Stay-at-home Moms</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target4" value="elderly" class="target-checkbox">
+                            <label for="target4">Middle-aged & Elderly</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target5" value="youth" class="target-checkbox">
+                            <label for="target5">Small-town Youth</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target6" value="genz" class="target-checkbox">
+                            <label for="target6">Generation Z</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target7" value="silver" class="target-checkbox">
+                            <label for="target7">Silver Generation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target8" value="newmoms" class="target-checkbox">
+                            <label for="target8">New Mothers</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target9" value="starters" class="target-checkbox">
+                            <label for="target9">Career Starters</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target10" value="entrepreneurs" class="target-checkbox">
+                            <label for="target10">Entrepreneurs</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target11" value="freelancers" class="target-checkbox">
+                            <label for="target11">Freelancers</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target12" value="bluecollar" class="target-checkbox">
+                            <label for="target12">Blue-collar Workers</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target13" value="rural" class="target-checkbox">
+                            <label for="target13">Rural Users</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target14" value="single" class="target-checkbox">
+                            <label for="target14">Single Individuals</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target15" value="anime" class="target-checkbox">
+                            <label for="target15">Anime/Game Fans</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target16" value="fitness" class="target-checkbox">
+                            <label for="target16">Fitness Enthusiasts</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target17" value="foodies" class="target-checkbox">
+                            <label for="target17">Food Lovers</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target18" value="knowledge" class="target-checkbox">
+                            <label for="target18">Knowledge Economy Users</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target19" value="fashion" class="target-checkbox">
+                            <label for="target19">Fashion Trendsetters</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target20" value="investors" class="target-checkbox">
+                            <label for="target20">Investment Groups</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="target21" value="others" class="target-checkbox">
+                            <label for="target21">Others</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <!-- 修改这里：添加 required 类 -->
+                    <label for="description" class="required">Project Description</label>
+                    <textarea id="description" placeholder="Describe your project, what problem it solves, unique advantages, etc."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        <i class="fas fa-arrow-right"></i> Next: Resources
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Resources -->
+            <div class="form-step" id="form-step3">
+                <h2><i class="fas fa-tools"></i> Resources & Experience</h2>
+                
+                <div class="form-group">
+                    <label for="experience" class="required">Relevant Experience</label>
+                    <select id="experience">
+                        <option value="">Select your experience level</option>
+                        <option value="none">No experience in this industry</option>
+                        <option value="some">Some related experience</option>
+                        <option value="moderate">Moderate experience (1-3 years)</option>
+                        <option value="experienced">Experienced (3-5 years)</option>
+                        <option value="expert">Expert (5+ years)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="team" class="required">Team Size</label>
+                    <select id="team">
+                        <option value="">Select team size</option>
+                        <option value="solo">Solo entrepreneur</option>
+                        <option value="small">Small team (2-5 people)</option>
+                        <option value="medium">Medium team (6-15 people)</option>
+                        <option value="large">Large team (16+ people)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="competition" class="required">Market Competition Level</label>
+                    <select id="competition">
+                        <option value="">Select competition level</option>
+                        <option value="low">Low competition (blue ocean)</option>
+                        <option value="moderate">Moderate competition</option>
+                        <option value="high">High competition (red ocean)</option>
+                        <option value="veryhigh">Very high competition</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="marketSize" class="required">Estimated Market Size</label>
+                    <select id="marketSize">
+                        <option value="">Select market size</option>
+                        <option value="niche">Niche market (< $10M)</option>
+                        <option value="small">Small market ($10M - $100M)</option>
+                        <option value="medium">Medium market ($100M - $1B)</option>
+                        <option value="large">Large market ($1B - $10B)</option>
+                        <option value="huge">Huge market (> $10B)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="riskTolerance" class="required">Personal Risk Tolerance</label>
+                    <select id="riskTolerance">
+                        <option value="">Select your risk tolerance</option>
+                        <option value="low">Low risk tolerance</option>
+                        <option value="moderate">Moderate risk tolerance</option>
+                        <option value="high">High risk tolerance</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="btn btn-success" onclick="showResults()">
+                        <i class="fas fa-chart-bar"></i> Get Results & Send Report
+                    </button>
+                </div>
+                
+                <div class="email-notification" id="emailNotification">
+                    <p><i class="fas fa-envelope"></i> Your report will be sent to jack20031010@gmail.com</p>
+                </div>
+            </div>
+            
+            <!-- Step 4: Results -->
+            <div class="form-step" id="form-step4">
+                <div class="result-container">
+                    <div class="result-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    
+                    <h2 class="result-title" id="resultTitle">Your Project Analysis</h2>
+                    
+                    <div class="score-circle" id="scoreCircle">
+                        <div class="score-text" id="scoreText">0%</div>
+                    </div>
+                    
+                    <div class="result-message" id="resultMessage">
+                        <p>Based on your inputs, we're calculating your project's viability...</p>
+                    </div>
+                    
+                    <div class="email-notification" id="emailStatus">
+                        <p><i class="fas fa-spinner fa-spin"></i> Sending report to jack20031010@gmail.com...</p>
+                    </div>
+                    
+                    <div class="recommendations" id="recommendations">
+                        <h3><i class="fas fa-lightbulb"></i> Recommendations</h3>
+                        <ul id="recommendationsList">
+                            <!-- Recommendations will be added here -->
+                        </ul>
+                    </div>
+                    
+                    <div class="risk-factors" id="riskFactors">
+                        <!-- Risk factors will be added here -->
+                    </div>
+                    
+                    <div class="form-actions" style="margin-top: 2rem;">
+                        <button class="btn btn-warning" onclick="restartAssessment()">
+                            <i class="fas fa-redo"></i> Start Over
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadReport()">
+                            <i class="fas fa-download"></i> Download Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Business Project Positioning Self-Check Tool &copy; 2023</p>
+            <p>This tool provides analysis based on your inputs and is for informational purposes only. All results are sent to jack20031010@gmail.com for analysis.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Current step tracking
+        let currentStep = 1;
+        const totalSteps = 4;
+        
+        // Form data storage
+        const formData = {
+            basicInfo: {},
+            projectDetails: {},
+            resources: {}
+        };
+        
+        // Analysis result storage
+        let analysisResult = null;
+        
+        // Target groups selection tracking
+        let selectedTargetGroups = [];
+        const MAX_SELECTION = 3;
+        
+        // Initialize steps
+        function initializeSteps() {
+            updateProgressBar();
+            setupTargetGroupSelection();
+        }
+        
+        // 设置目标用户组选择功能
+        function setupTargetGroupSelection() {
+            // 获取所有目标用户组复选框
+            const checkboxes = document.querySelectorAll('.target-checkbox');
+            
+            // 为每个复选框添加事件监听器
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', handleTargetGroupSelection);
+            });
+            
+            // 更新选择计数器
+            updateSelectionCounter();
+        }
+        
+        // 处理目标用户组选择
+        function handleTargetGroupSelection(event) {
+            const checkbox = event.target;
+            const value = checkbox.value;
+            const label = checkbox.parentElement.querySelector('label').textContent;
+            
+            if (checkbox.checked) {
+                // 检查是否已达到最大选择数量
+                if (selectedTargetGroups.length >= MAX_SELECTION) {
+                    // 显示警告
+                    showSelectionWarning();
+                    // 取消选中当前复选框
+                    checkbox.checked = false;
+                    return;
+                }
+                
+                // 添加到选中列表
+                selectedTargetGroups.push({ value: value, label: label });
+            } else {
+                // 从选中列表中移除
+                selectedTargetGroups = selectedTargetGroups.filter(item => item.value !== value);
+            }
+            
+            // 更新选择计数器
+            updateSelectionCounter();
+            
+            // 更新复选框状态
+            updateCheckboxStates();
+        }
+        
+        // 更新选择计数器
+        function updateSelectionCounter() {
+            const count = selectedTargetGroups.length;
+            const counterElement = document.getElementById('selectedCount');
+            const counterContainer = document.getElementById('selectionCounter');
+            
+            if (counterElement) {
+                counterElement.textContent = count;
+            }
+            
+            // 更新计数器颜色
+            if (counterContainer) {
+                counterContainer.classList.remove('warning', 'error');
+                
+                if (count === MAX_SELECTION) {
+                    counterContainer.classList.add('warning');
+                } else if (count > MAX_SELECTION) {
+                    counterContainer.classList.add('error');
+                }
+            }
+        }
+        
+        // 更新复选框状态
+        function updateCheckboxStates() {
+            const checkboxes = document.querySelectorAll('.target-checkbox');
+            const checkboxItems = document.querySelectorAll('.checkbox-item');
+            const count = selectedTargetGroups.length;
+            
+            checkboxes.forEach((checkbox, index) => {
+                const checkboxItem = checkboxItems[index];
+                const value = checkbox.value;
+                
+                // 检查当前复选框是否被选中
+                const isSelected = selectedTargetGroups.some(item => item.value === value);
+                
+                if (count >= MAX_SELECTION && !isSelected) {
+                    // 如果已达到最大选择数且当前复选框未被选中，则禁用
+                    checkboxItem.classList.add('disabled');
+                    checkbox.disabled = true;
+                } else {
+                    // 否则启用
+                    checkboxItem.classList.remove('disabled');
+                    checkbox.disabled = false;
+                }
+            });
+        }
+        
+        // 显示选择警告
+        function showSelectionWarning() {
+            const counterContainer = document.getElementById('selectionCounter');
+            
+            // 添加抖动效果
+            if (counterContainer) {
+                counterContainer.classList.add('shake');
+                counterContainer.classList.add('error');
+                
+                // 移除抖动效果
+                setTimeout(() => {
+                    counterContainer.classList.remove('shake');
+                }, 500);
+            }
+            
+            // 显示警告消息
+            alert(`You can only select up to ${MAX_SELECTION} target user groups. Please deselect some groups before selecting new ones.`);
+        }
+        
+        // 验证目标用户组选择
+        function validateTargetGroups() {
+            if (selectedTargetGroups.length === 0) {
+                alert("Please select at least one target user group.");
+                return false;
+            }
+            
+            if (selectedTargetGroups.length > MAX_SELECTION) {
+                alert(`You can only select up to ${MAX_SELECTION} target user groups. Please select fewer groups.`);
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Update progress bar
+        function updateProgressBar() {
+            // Update all steps
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                const formStep = document.getElementById(`form-step${i}`);
+                
+                if (i === currentStep) {
+                    stepElement.classList.add('active');
+                    stepElement.classList.remove('completed');
+                    if (formStep) formStep.classList.add('active');
+                } else if (i < currentStep) {
+                    stepElement.classList.remove('active');
+                    stepElement.classList.add('completed');
+                    if (formStep) formStep.classList.remove('active');
+                } else {
+                    stepElement.classList.remove('active', 'completed');
+                    if (formStep) formStep.classList.remove('active');
+                }
+            }
+        }
+        
+        // Navigate to next step
+        function nextStep() {
+            // Validate current step before proceeding
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            // Save current step data
+            saveCurrentStepData();
+            
+            // Move to next step
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateProgressBar();
+            }
+        }
+        
+        // Navigate to previous step
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateProgressBar();
+            }
+        }
+        
+        // Validate current step
+        function validateCurrentStep() {
+            if (currentStep === 1) {
+                return validateStep1();
+            } else if (currentStep === 2) {
+                return validateStep2();
+            } else if (currentStep === 3) {
+                return validateStep3();
+            }
+            return true;
+        }
+        
+        // Validate step 1
+        function validateStep1() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const industry = document.getElementById('industry').value;
+            const projectName = document.getElementById('projectName').value.trim();
+            
+            let errors = [];
+            
+            if (!name) errors.push("Please enter your name");
+            if (!email) errors.push("Please enter your email");
+            if (!industry) errors.push("Please select your industry");
+            if (!projectName) errors.push("Please enter your project name");
+            
+            if (email && !isValidEmail(email)) {
+                errors.push("Please enter a valid email address");
+            }
+            
+            if (errors.length > 0) {
+                alert("Please correct the following errors:\n\n• " + errors.join("\n• "));
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Validate step 2 - 修改这里：添加对项目描述的验证
+        function validateStep2() {
+            const projectStage = document.getElementById('projectStage').value;
+            const timeInvestment = document.getElementById('timeInvestment').value;
+            const funding = document.getElementById('funding').value;
+            const description = document.getElementById('description').value.trim(); // 新增
+            
+            let errors = [];
+            
+            if (!projectStage) errors.push("Please select project stage");
+            if (!timeInvestment) errors.push("Please select time investment");
+            if (!funding) errors.push("Please select funding range");
+            if (!description) errors.push("Please enter project description"); // 新增
+            
+            // 验证目标用户组选择
+            if (!validateTargetGroups()) {
+                return false;
+            }
+            
+            if (errors.length > 0) {
+                alert("Please correct the following errors:\n\n• " + errors.join("\n• "));
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Validate step 3
+        function validateStep3() {
+            const experience = document.getElementById('experience').value;
+            const team = document.getElementById('team').value;
+            const competition = document.getElementById('competition').value;
+            const marketSize = document.getElementById('marketSize').value;
+            const riskTolerance = document.getElementById('riskTolerance').value;
+            
+            let errors = [];
+            
+            if (!experience) errors.push("Please select your experience level");
+            if (!team) errors.push("Please select team size");
+            if (!competition) errors.push("Please select market competition level");
+            if (!marketSize) errors.push("Please select estimated market size");
+            if (!riskTolerance) errors.push("Please select your risk tolerance");
+            
+            if (errors.length > 0) {
+                alert("Please correct the following errors:\n\n• " + errors.join("\n• "));
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Email validation
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Save current step data
+        function saveCurrentStepData() {
+            if (currentStep === 1) {
+                formData.basicInfo = {
+                    name: document.getElementById('name').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    industry: document.getElementById('industry').value,
+                    projectName: document.getElementById('projectName').value.trim()
+                };
+            } else if (currentStep === 2) {
+                // 使用选中的目标用户组
+                const targetGroups = selectedTargetGroups.map(item => item.value);
+                
+                formData.projectDetails = {
+                    projectStage: document.getElementById('projectStage').value,
+                    timeInvestment: document.getElementById('timeInvestment').value,
+                    funding: document.getElementById('funding').value,
+                    targetGroups: targetGroups,
+                    description: document.getElementById('description').value.trim() // 确保保存
+                };
+            } else if (currentStep === 3) {
+                formData.resources = {
+                    experience: document.getElementById('experience').value,
+                    team: document.getElementById('team').value,
+                    competition: document.getElementById('competition').value,
+                    marketSize: document.getElementById('marketSize').value,
+                    riskTolerance: document.getElementById('riskTolerance').value
+                };
+            }
+        }
+        
+        // Show results
+        function showResults() {
+            // Validate step 3
+            if (!validateStep3()) {
+                return;
+            }
+            
+            // Save step 3 data
+            saveCurrentStepData();
+            
+            // Show email notification
+            document.getElementById('emailNotification').style.display = 'block';
+            
+            // Move to results step
+            currentStep = 4;
+            updateProgressBar();
+            
+            // Calculate score and recommendations
+            analysisResult = analyzeProject();
+            
+            // Display results
+            displayResults(analysisResult);
+            
+            // Send results to email
+            sendResultsToEmail(analysisResult);
+        }
+        
+        // Analyze project and calculate score
+        function analyzeProject() {
+            console.log("Analyzing project with data:", formData);
+            
+            let totalScore = 0;
+            let maxScore = 100;
+            
+            // Risk factors
+            const riskFactors = [];
+            
+            // 1. Experience score (0-20 points)
+            const experienceScore = calculateExperienceScore(formData.resources.experience);
+            totalScore += experienceScore;
+            riskFactors.push({
+                name: "Experience Level",
+                value: getExperienceText(formData.resources.experience),
+                risk: getExperienceRisk(formData.resources.experience)
+            });
+            
+            // 2. Team size score (0-15 points)
+            const teamScore = calculateTeamScore(formData.resources.team);
+            totalScore += teamScore;
+            riskFactors.push({
+                name: "Team Size",
+                value: getTeamText(formData.resources.team),
+                risk: getTeamRisk(formData.resources.team)
+            });
+            
+            // 3. Funding adequacy score (0-20 points)
+            const fundingScore = calculateFundingScore(formData.projectDetails.funding, formData.resources.marketSize);
+            totalScore += fundingScore;
+            riskFactors.push({
+                name: "Funding Adequacy",
+                value: getFundingText(formData.projectDetails.funding),
+                risk: getFundingRisk(formData.projectDetails.funding, formData.resources.marketSize)
+            });
+            
+            // 4. Market opportunity score (0-20 points)
+            const marketScore = calculateMarketScore(formData.resources.competition, formData.resources.marketSize);
+            totalScore += marketScore;
+            riskFactors.push({
+                name: "Market Opportunity",
+                value: getMarketText(formData.resources.competition, formData.resources.marketSize),
+                risk: getMarketRisk(formData.resources.competition, formData.resources.marketSize)
+            });
+            
+            // 5. Time investment alignment (0-15 points)
+            const timeScore = calculateTimeScore(formData.projectDetails.timeInvestment, formData.projectDetails.projectStage);
+            totalScore += timeScore;
+            riskFactors.push({
+                name: "Time Commitment",
+                value: getTimeText(formData.projectDetails.timeInvestment),
+                risk: getTimeRisk(formData.projectDetails.timeInvestment, formData.projectDetails.projectStage)
+            });
+            
+            // 6. Risk tolerance alignment (0-10 points)
+            const riskScore = calculateRiskScore(formData.resources.riskTolerance, formData.projectDetails.projectStage);
+            totalScore += riskScore;
+            riskFactors.push({
+                name: "Risk Alignment",
+                value: getRiskText(formData.resources.riskTolerance),
+                risk: getRiskRisk(formData.resources.riskTolerance, formData.projectDetails.projectStage)
+            });
+            
+            // Calculate percentage
+            const percentage = Math.round((totalScore / maxScore) * 100);
+            
+            // Determine suitability
+            let suitability = "low";
+            let suitabilityText = "Needs Significant Work";
+            let iconClass = "danger";
+            
+            if (percentage >= 75) {
+                suitability = "high";
+                suitabilityText = "Highly Suitable";
+                iconClass = "success";
+            } else if (percentage >= 50) {
+                suitability = "medium";
+                suitabilityText = "Moderately Suitable";
+                iconClass = "warning";
+            }
+            
+            // Generate recommendations
+            const recommendations = generateRecommendations(formData, totalScore, riskFactors);
+            
+            console.log("Analysis result:", {
+                score: percentage,
+                suitability: suitability,
+                suitabilityText: suitabilityText,
+                iconClass: iconClass,
+                riskFactors: riskFactors,
+                recommendations: recommendations
+            });
+            
+            return {
+                score: percentage,
+                suitability: suitability,
+                suitabilityText: suitabilityText,
+                iconClass: iconClass,
+                riskFactors: riskFactors,
+                recommendations: recommendations
+            };
+        }
+        
+        // Scoring functions (保持不变)
+        function calculateExperienceScore(experience) {
+            switch(experience) {
+                case 'none': return 0;
+                case 'some': return 5;
+                case 'moderate': return 10;
+                case 'experienced': return 15;
+                case 'expert': return 20;
+                default: return 0;
+            }
+        }
+        
+        function calculateTeamScore(team) {
+            switch(team) {
+                case 'solo': return 5;
+                case 'small': return 10;
+                case 'medium': return 12;
+                case 'large': return 15;
+                default: return 0;
+            }
+        }
+        
+        function calculateFundingScore(funding, marketSize) {
+            // Simple logic: more funding is better for larger markets
+            let fundingValue = 0;
+            switch(funding) {
+                case 'under1500': fundingValue = 5; break;
+                case '1500-7500': fundingValue = 8; break;
+                case '7500-15000': fundingValue = 12; break;
+                case '15000-75000': fundingValue = 15; break;
+                case '75000-150000': fundingValue = 18; break;
+                case '150000-750000': fundingValue = 20; break;
+                case 'over750000': fundingValue = 20; break;
+                default: fundingValue = 0;
+            }
+            
+            // Adjust based on market size
+            if (marketSize === 'huge' && fundingValue < 15) {
+                fundingValue -= 5; // Penalize for insufficient funding in huge markets
+            }
+            
+            return Math.max(0, fundingValue);
+        }
+        
+        function calculateMarketScore(competition, marketSize) {
+            let score = 0;
+            
+            // Market size contribution
+            switch(marketSize) {
+                case 'niche': score += 5; break;
+                case 'small': score += 8; break;
+                case 'medium': score += 12; break;
+                case 'large': score += 16; break;
+                case 'huge': score += 20; break;
+            }
+            
+            // Competition adjustment
+            switch(competition) {
+                case 'low': score += 5; break;
+                case 'moderate': score += 3; break;
+                case 'high': score += 0; break;
+                case 'veryhigh': score -= 5; break;
+            }
+            
+            return Math.max(0, Math.min(20, score));
+        }
+        
+        function calculateTimeScore(timeInvestment, projectStage) {
+            // Different stages require different time commitments
+            let baseScore = 0;
+            
+            switch(timeInvestment) {
+                case 'parttime': baseScore = 5; break;
+                case 'semifull': baseScore = 10; break;
+                case 'fulltime': baseScore = 15; break;
+            }
+            
+            // Adjust based on project stage
+            if ((projectStage === 'development' || projectStage === 'operation') && timeInvestment === 'parttime') {
+                baseScore -= 3; // Penalize part-time for development/operation
+            }
+            
+            if (projectStage === 'ideation' && timeInvestment === 'fulltime') {
+                baseScore += 2; // Bonus for full-time in ideation
+            }
+            
+            return Math.max(0, baseScore);
+        }
+        
+        function calculateRiskScore(riskTolerance, projectStage) {
+            let score = 0;
+            
+            switch(riskTolerance) {
+                case 'low': score = 3; break;
+                case 'moderate': score = 7; break;
+                case 'high': score = 10; break;
+            }
+            
+            // Early stages require higher risk tolerance
+            if ((projectStage === 'ideation' || projectStage === 'research') && riskTolerance === 'low') {
+                score -= 2;
+            }
+            
+            // Mature stages might benefit from lower risk tolerance
+            if (projectStage === 'mature' && riskTolerance === 'high') {
+                score -= 2;
+            }
+            
+            return Math.max(0, score);
+        }
+        
+        // Text helper functions
+        function getExperienceText(experience) {
+            const texts = {
+                'none': 'No Experience',
+                'some': 'Some Experience',
+                'moderate': '1-3 Years',
+                'experienced': '3-5 Years',
+                'expert': '5+ Years'
+            };
+            return texts[experience] || 'Unknown';
+        }
+        
+        function getTeamText(team) {
+            const texts = {
+                'solo': 'Solo',
+                'small': '2-5 People',
+                'medium': '6-15 People',
+                'large': '16+ People'
+            };
+            return texts[team] || 'Unknown';
+        }
+        
+        function getFundingText(funding) {
+            const texts = {
+                'under1500': 'Under $1.5K',
+                '1500-7500': '$1.5K-$7.5K',
+                '7500-15000': '$7.5K-$15K',
+                '15000-75000': '$15K-$75K',
+                '75000-150000': '$75K-$150K',
+                '150000-750000': '$150K-$750K',
+                'over750000': 'Over $750K'
+            };
+            return texts[funding] || 'Unknown';
+        }
+        
+        function getMarketText(competition, marketSize) {
+            const marketTexts = {
+                'niche': 'Niche',
+                'small': 'Small',
+                'medium': 'Medium',
+                'large': 'Large',
+                'huge': 'Huge'
+            };
+            
+            const compTexts = {
+                'low': 'Low Comp',
+                'moderate': 'Moderate Comp',
+                'high': 'High Comp',
+                'veryhigh': 'Very High Comp'
+            };
+            
+            return `${marketTexts[marketSize] || 'Unknown'} Market, ${compTexts[competition] || 'Unknown'}`;
+        }
+        
+        function getTimeText(timeInvestment) {
+            const texts = {
+                'parttime': 'Part-time',
+                'semifull': 'Semi-full',
+                'fulltime': 'Full-time'
+            };
+            return texts[timeInvestment] || 'Unknown';
+        }
+        
+        function getRiskText(riskTolerance) {
+            const texts = {
+                'low': 'Low',
+                'moderate': 'Moderate',
+                'high': 'High'
+            };
+            return texts[riskTolerance] || 'Unknown';
+        }
+        
+        // Risk assessment functions
+        function getExperienceRisk(experience) {
+            if (experience === 'none' || experience === 'some') return 'high';
+            if (experience === 'moderate') return 'medium';
+            return 'low';
+        }
+        
+        function getTeamRisk(team) {
+            if (team === 'solo') return 'medium';
+            return 'low';
+        }
+        
+        function getFundingRisk(funding, marketSize) {
+            if (marketSize === 'huge' && (funding === 'under1500' || funding === '1500-7500')) {
+                return 'high';
+            }
+            if (funding === 'under1500' || funding === '1500-7500') return 'medium';
+            return 'low';
+        }
+        
+        function getMarketRisk(competition, marketSize) {
+            if (competition === 'veryhigh') return 'high';
+            if (competition === 'high' && marketSize === 'niche') return 'high';
+            if (competition === 'moderate') return 'medium';
+            return 'low';
+        }
+        
+        function getTimeRisk(timeInvestment, projectStage) {
+            if ((projectStage === 'development' || projectStage === 'operation') && timeInvestment === 'parttime') {
+                return 'high';
+            }
+            return 'low';
+        }
+        
+        function getRiskRisk(riskTolerance, projectStage) {
+            if ((projectStage === 'ideation' || projectStage === 'research') && riskTolerance === 'low') {
+                return 'medium';
+            }
+            return 'low';
+        }
+        
+        // Generate recommendations
+        function generateRecommendations(formData, score, riskFactors) {
+            const recommendations = [];
+            
+            // Check experience
+            if (formData.resources.experience === 'none' || formData.resources.experience === 'some') {
+                recommendations.push("Consider gaining more experience in this industry or partnering with someone who has expertise");
+            }
+            
+            // Check team size
+            if (formData.resources.team === 'solo') {
+                recommendations.push("As a solo entrepreneur, consider building a support network or finding a co-founder");
+            }
+            
+            // Check funding
+            if (formData.projectDetails.funding === 'under1500' || formData.projectDetails.funding === '1500-7500') {
+                if (formData.resources.marketSize === 'large' || formData.resources.marketSize === 'huge') {
+                    recommendations.push("Your funding level may be insufficient for the market size. Consider bootstrap strategies or seeking investors");
+                } else {
+                    recommendations.push("Consider starting small and reinvesting profits to grow organically");
+                }
+            }
+            
+            // Check competition
+            if (formData.resources.competition === 'high' || formData.resources.competition === 'veryhigh') {
+                recommendations.push("In a competitive market, focus on differentiation and niche targeting");
+            }
+            
+            // Check time investment
+            if (formData.projectDetails.timeInvestment === 'parttime' && 
+                (formData.projectDetails.projectStage === 'development' || formData.projectDetails.projectStage === 'operation')) {
+                recommendations.push("Consider increasing your time commitment or adjusting project scope to match available time");
+            }
+            
+            // Check target groups focus
+            if (formData.projectDetails.targetGroups && formData.projectDetails.targetGroups.length > 3) {
+                recommendations.push("Consider focusing on your top 3 target user groups for better market positioning");
+            }
+            
+            // General recommendations based on score
+            if (score < 60) {
+                recommendations.push("Consider conducting more market research and developing a detailed business plan");
+                recommendations.push("Validate your idea with potential customers before significant investment");
+            }
+            
+            if (score >= 75) {
+                recommendations.push("Your project shows strong potential. Focus on execution and customer acquisition");
+                recommendations.push("Consider developing a detailed go-to-market strategy");
+            }
+            
+            // Add at least 2 general recommendations
+            if (recommendations.length < 3) {
+                recommendations.push("Create a minimum viable product (MVP) to test your concept");
+                recommendations.push("Establish key performance indicators (KPIs) to track progress");
+                recommendations.push("Build a network of mentors and advisors in your industry");
+            }
+            
+            return recommendations.slice(0, 5); // Return max 5 recommendations
+        }
+        
+        // Display results
+        function displayResults(result) {
+            console.log("Displaying results:", result);
+            
+            // Update score circle
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreText = document.getElementById('scoreText');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultMessage = document.getElementById('resultMessage');
+            const recommendationsDiv = document.getElementById('recommendations');
+            const recommendationsList = document.getElementById('recommendationsList');
+            const riskFactorsDiv = document.getElementById('riskFactors');
+            
+            // Set score circle
+            scoreCircle.className = `score-circle score-${result.suitability}`;
+            scoreText.textContent = `${result.score}%`;
+            
+            // Set title and message
+            resultTitle.textContent = result.suitabilityText;
+            resultTitle.className = `result-title ${result.iconClass}`;
+            
+            let message = `Your project scored ${result.score}% on our viability assessment. `;
+            
+            if (result.suitability === 'high') {
+                message += "This indicates strong potential for success. Your resources and approach appear well-aligned with your project goals.";
+            } else if (result.suitability === 'medium') {
+                message += "This indicates moderate potential. There are areas for improvement that could increase your chances of success.";
+            } else {
+                message += "This indicates significant challenges. We recommend addressing the key risk factors before proceeding.";
+            }
+            
+            resultMessage.innerHTML = `<p>${message}</p>`;
+            
+            // Display recommendations
+            recommendationsList.innerHTML = '';
+            result.recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.textContent = rec;
+                recommendationsList.appendChild(li);
+            });
+            recommendationsDiv.classList.remove('hidden');
+            recommendationsDiv.classList.add('visible');
+            
+            // Display risk factors
+            riskFactorsDiv.innerHTML = '';
+            result.riskFactors.forEach(factor => {
+                const riskDiv = document.createElement('div');
+                riskDiv.className = `risk-factor risk-${factor.risk}`;
+                riskDiv.innerHTML = `
+                    <div class="risk-title">${factor.name}</div>
+                    <div class="risk-value">${factor.value}</div>
+                    <div style="font-size: 0.8rem; margin-top: 5px; text-transform: capitalize;">
+                        ${factor.risk} risk
+                    </div>
+                `;
+                riskFactorsDiv.appendChild(riskDiv);
+            });
+        }
+        
+        // ==================== 邮件发送功能 ====================
+        
+        // 发送结果到邮箱
+        function sendResultsToEmail(result) {
+            // 显示发送状态
+            const emailStatus = document.getElementById('emailStatus');
+            emailStatus.style.display = 'block';
+            emailStatus.innerHTML = '<p><i class="fas fa-spinner fa-spin"></i> Sending report to jack20031010@gmail.com...</p>';
+            
+            // 准备发送的数据
+            const emailData = {
+                basicInfo: formData.basicInfo,
+                projectDetails: formData.projectDetails,
+                resources: formData.resources,
+                analysis: {
+                    score: result.score,
+                    suitabilityText: result.suitabilityText,
+                    recommendations: result.recommendations,
+                    riskFactors: result.riskFactors,
+                    timestamp: new Date().toISOString()
+                }
+            };
+            
+            console.log("准备发送邮件数据:", emailData);
+            
+            // 使用FormSubmit.co服务（免费，无需服务器）
+            sendViaFormSubmit(emailData);
+        }
+        
+        // 使用FormSubmit.co（推荐，无需服务器配置）
+        function sendViaFormSubmit(emailData) {
+            // 创建表单数据
+            const formData = new FormData();
+            
+            // 构建邮件内容
+            let emailContent = "BUSINESS PROJECT SELF-CHECK REPORT\n";
+            emailContent += "========================================\n\n";
+            emailContent += "Generated: " + new Date().toLocaleString() + "\n\n";
+            
+            emailContent += "BASIC INFORMATION:\n";
+            emailContent += "Name: " + (emailData.basicInfo.name || 'Not provided') + "\n";
+            emailContent += "Email: " + (emailData.basicInfo.email || 'Not provided') + "\n";
+            emailContent += "Industry: " + (emailData.basicInfo.industry || 'Not provided') + "\n";
+            emailContent += "Project Name: " + (emailData.basicInfo.projectName || 'Not provided') + "\n\n";
+            
+            emailContent += "PROJECT DETAILS:\n";
+            emailContent += "Stage: " + (emailData.projectDetails.projectStage || 'Not provided') + "\n";
+            emailContent += "Time Investment: " + (emailData.projectDetails.timeInvestment || 'Not provided') + "\n";
+            emailContent += "Funding: " + (emailData.projectDetails.funding || 'Not provided') + "\n";
+            
+            // 显示选中的目标用户组标签
+            const targetGroupLabels = selectedTargetGroups.map(item => item.label).join(', ');
+            emailContent += "Target Groups: " + (targetGroupLabels || 'None selected') + "\n";
+            emailContent += "Description: " + (emailData.projectDetails.description || 'Not provided') + "\n\n";
+            
+            emailContent += "RESOURCES & EXPERIENCE:\n";
+            emailContent += "Experience: " + (emailData.resources.experience || 'Not provided') + "\n";
+            emailContent += "Team Size: " + (emailData.resources.team || 'Not provided') + "\n";
+            emailContent += "Competition: " + (emailData.resources.competition || 'Not provided') + "\n";
+            emailContent += "Market Size: " + (emailData.resources.marketSize || 'Not provided') + "\n";
+            emailContent += "Risk Tolerance: " + (emailData.resources.riskTolerance || 'Not provided') + "\n\n";
+            
+            emailContent += "ANALYSIS RESULTS:\n";
+            emailContent += "Score: " + (emailData.analysis.score || 'N/A') + "%\n";
+            emailContent += "Suitability: " + (emailData.analysis.suitabilityText || 'N/A') + "\n\n";
+            
+            if (emailData.analysis.recommendations && emailData.analysis.recommendations.length > 0) {
+                emailContent += "RECOMMENDATIONS:\n";
+                emailData.analysis.recommendations.forEach((rec, index) => {
+                    emailContent += (index + 1) + ". " + rec + "\n";
+                });
+                emailContent += "\n";
+            }
+            
+            if (emailData.analysis.riskFactors && emailData.analysis.riskFactors.length > 0) {
+                emailContent += "RISK FACTORS:\n";
+                emailData.analysis.riskFactors.forEach(factor => {
+                    emailContent += "• " + factor.name + ": " + factor.value + " (" + factor.risk + " risk)\n";
+                });
+            }
+            
+            // 使用FormSubmit.co
+            const form = document.createElement('form');
+            form.style.display = 'none';
+            form.method = 'POST';
+            form.action = 'https://formsubmit.co/jack20031010@gmail.com';
+            
+            // 添加主题
+            const subjectInput = document.createElement('input');
+            subjectInput.type = 'hidden';
+            subjectInput.name = '_subject';
+            subjectInput.value = 'Business Project Self-Check Report - ' + (emailData.basicInfo.projectName || 'New Project');
+            form.appendChild(subjectInput);
+            
+            // 添加邮件内容
+            const messageInput = document.createElement('input');
+            messageInput.type = 'hidden';
+            messageInput.name = 'message';
+            messageInput.value = emailContent;
+            form.appendChild(messageInput);
+            
+            // 添加来源
+            const sourceInput = document.createElement('input');
+            sourceInput.type = 'hidden';
+            sourceInput.name = '_source';
+            sourceInput.value = 'Business Project Self-Check System';
+            form.appendChild(sourceInput);
+            
+            // 防止垃圾邮件
+            const honeyInput = document.createElement('input');
+            honeyInput.type = 'hidden';
+            honeyInput.name = '_honey';
+            honeyInput.style.display = 'none';
+            form.appendChild(honeyInput);
+            
+            // 添加重定向（可选）
+            const redirectInput = document.createElement('input');
+            redirectInput.type = 'hidden';
+            redirectInput.name = '_next';
+            redirectInput.value = window.location.href + '?sent=true';
+            form.appendChild(redirectInput);
+            
+            // 添加表单到页面并提交
+            document.body.appendChild(form);
+            form.submit();
+            
+            // 更新状态
+            setTimeout(() => {
+                document.getElementById('emailStatus').innerHTML = 
+                    '<p style="color: var(--accent);"><i class="fas fa-check-circle"></i> Report successfully sent to jack20031010@gmail.com!</p>';
+            }, 2000);
+        }
+        
+        // ==================== 其他功能 ====================
+        
+        // Restart assessment
+        function restartAssessment() {
+            // Reset form
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('industry').value = '';
+            document.getElementById('projectName').value = '';
+            document.getElementById('projectStage').value = '';
+            document.getElementById('timeInvestment').value = '';
+            document.getElementById('funding').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('experience').value = '';
+            document.getElementById('team').value = '';
+            document.getElementById('competition').value = '';
+            document.getElementById('marketSize').value = '';
+            document.getElementById('riskTolerance').value = '';
+            
+            // 重置目标用户组选择
+            selectedTargetGroups = [];
+            
+            // Uncheck all checkboxes
+            const checkboxes = document.querySelectorAll('.target-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+                checkbox.disabled = false;
+            });
+            
+            // 重置复选框项状态
+            const checkboxItems = document.querySelectorAll('.checkbox-item');
+            checkboxItems.forEach(item => {
+                item.classList.remove('disabled');
+            });
+            
+            // 更新计数器
+            updateSelectionCounter();
+            
+            // Reset to step 1
+            currentStep = 1;
+            updateProgressBar();
+            
+            // Clear form data
+            formData.basicInfo = {};
+            formData.projectDetails = {};
+            formData.resources = {};
+            
+            // Hide recommendations and email status
+            document.getElementById('recommendations').classList.add('hidden');
+            document.getElementById('emailStatus').style.display = 'none';
+            document.getElementById('emailNotification').style.display = 'none';
+        }
+        
+        // Download report
+        function downloadReport() {
+            if (!analysisResult) {
+                alert("Please complete the assessment first");
+                return;
+            }
+            
+            // Create report content
+            let report = `BUSINESS PROJECT POSITIONING REPORT\n`;
+            report += `Generated: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}\n`;
+            report += `========================================\n\n`;
+            
+            // Basic info
+            report += `BASIC INFORMATION:\n`;
+            report += `Name: ${formData.basicInfo.name || 'Not provided'}\n`;
+            report += `Email: ${formData.basicInfo.email || 'Not provided'}\n`;
+            report += `Industry: ${formData.basicInfo.industry || 'Not provided'}\n`;
+            report += `Project Name: ${formData.basicInfo.projectName || 'Not provided'}\n\n`;
+            
+            // Project details
+            report += `PROJECT DETAILS:\n`;
+            report += `Stage: ${formData.projectDetails.projectStage || 'Not provided'}\n`;
+            report += `Time Investment: ${formData.projectDetails.timeInvestment || 'Not provided'}\n`;
+            report += `Funding: ${formData.projectDetails.funding || 'Not provided'}\n`;
+            
+            // 显示选中的目标用户组标签
+            const targetGroupLabels = selectedTargetGroups.map(item => item.label).join(', ');
+            report += `Target Groups: ${targetGroupLabels || 'None selected'}\n`;
+            report += `Description: ${formData.projectDetails.description || 'Not provided'}\n\n`;
+            
+            // Resources
+            report += `RESOURCES & EXPERIENCE:\n`;
+            report += `Experience: ${formData.resources.experience || 'Not provided'}\n`;
+            report += `Team Size: ${formData.resources.team || 'Not provided'}\n`;
+            report += `Competition: ${formData.resources.competition || 'Not provided'}\n`;
+            report += `Market Size: ${formData.resources.marketSize || 'Not provided'}\n`;
+            report += `Risk Tolerance: ${formData.resources.riskTolerance || 'Not provided'}\n\n`;
+            
+            // Results
+            report += `ASSESSMENT RESULTS:\n`;
+            report += `Score: ${analysisResult.score}%\n`;
+            report += `Suitability: ${analysisResult.suitabilityText}\n\n`;
+            
+            // Recommendations
+            report += `RECOMMENDATIONS:\n`;
+            analysisResult.recommendations.forEach((rec, index) => {
+                report += `${index + 1}. ${rec}\n`;
+            });
+            report += `\n`;
+            
+            // Risk factors
+            report += `RISK FACTORS:\n`;
+            analysisResult.riskFactors.forEach(factor => {
+                report += `• ${factor.name}: ${factor.value} (${factor.risk} risk)\n`;
+            });
+            
+            // Create download link
+            const element = document.createElement('a');
+            const file = new Blob([report], {type: 'text/plain'});
+            element.href = URL.createObjectURL(file);
+            element.download = `Business_Project_Report_${formData.basicInfo.projectName || 'Project'}.txt`;
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSteps();
+            console.log("Business Project Self-Check initialized");
+            
+            // 检查URL参数，显示成功消息
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('sent') === 'true') {
+                const emailStatus = document.getElementById('emailStatus');
+                if (emailStatus) {
+                    emailStatus.style.display = 'block';
+                    emailStatus.innerHTML = 
+                        '<p style="color: var(--accent);"><i class="fas fa-check-circle"></i> Report successfully sent to jack20031010@gmail.com!</p>';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
